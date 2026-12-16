@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Create .env for the test run
+        run: |
+          echo "POSTGRES_USER=scout" >> .env
+          echo "POSTGRES_PASSWORD=ci-test-password" >> .env
+          echo "POSTGRES_DB=scouting" >> .env
+
+      - name: Build and start the stack
+        run: docker compose up -d --build --wait
+
+      - name: Smoke test
+        run: |
+          curl -fsS http://localhost:3000/health
+          curl -fsS http://localhost:3000/api/players | grep "Sample Keeper"
+
+      - name: Show logs if something failed
+        if: failure()
+        run: docker compose logs
+
+      - name: Clean up
+        if: always()
+        run: docker compose down -v
