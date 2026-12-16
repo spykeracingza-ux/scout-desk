@@ -33,7 +33,7 @@ jobs:
       - name: Clean up
         if: always()
         run: docker compose down -v
-    publish:
+  publish:
     needs: test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
