@@ -1,0 +1,15 @@
+api:
+  image:
+    repository: ghcr.io/spykeracingza-ux/scout-desk-api
+    tag: latest
+  replicas: 2
+  imagePullSecret: ghcr-pull
+
+db:
+  user: scout
+  password: ""        # never commit a real one: pass it at install time
+  name: scouting
+  storage: 1Gi
+
+cache:
+  image: redis:7-alpine
